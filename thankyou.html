@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You</title>
+  <style>
+    :root {
+      --primary-color: #0056b3;
+      --secondary-color: #007bff;
+      --bg-gradient: linear-gradient(135deg, #e3f2fd, #f8f9fa);
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg-gradient);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .thankyou-card {
+      background: white;
+      padding: 50px 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+      max-width: 420px;
+      width: 90%;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    p {
+      color: #555;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .summary {
+      background: #f1f6ff;
+      border-left: 4px solid var(--secondary-color);
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin-top: 20px;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    button {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 25px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="thankyou-card">
+    <h2 id="greeting">Thank You!</h2>
+    <p>Your feedback has been successfully submitted.</p>
+    <div class="summary" id="summary"></div>
+    <button onclick="window.location.href='index.html'">Go Back to Survey</button>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const data = JSON.parse(localStorage.getItem("surveyData"));
+      if (data) {
+        console.log("✅ Data received on thank-you page:", data);
+        document.getElementById("greeting").textContent = `Thank You, ${data.name.split(' ')[0]}!`;
+        document.getElementById("summary").innerHTML = `
+          <strong>Your Response:</strong><br>
+          <b>Satisfaction:</b> ${data.satisfaction}<br>
+          <b>Feedback:</b> "${data.feedback}"
+        `;
+        localStorage.removeItem("surveyData");
+      }
+    });
+  </script>
+</body>
+</html>
